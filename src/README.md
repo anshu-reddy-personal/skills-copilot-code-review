@@ -6,6 +6,8 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- View active school announcements
+- Manage announcements when signed in as a teacher or administrator
 
 ## Getting Started
 
@@ -31,6 +33,11 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| GET    | `/announcements`                                                  | Get active announcements available to all visitors                  |
+| GET    | `/announcements/manage?username={username}`                       | Get all announcements for a signed-in user                          |
+| POST   | `/announcements?username={username}`                              | Create an announcement for a signed-in user                         |
+| PUT    | `/announcements/{id}?username={username}`                         | Update an announcement for a signed-in user                         |
+| DELETE | `/announcements/{id}?username={username}`                         | Delete an announcement for a signed-in user                         |
 
 ## Data Model
 
@@ -47,4 +54,11 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
-All data is stored in memory, which means data will be reset when the server restarts.
+3. **Announcements** - Stored in MongoDB with:
+   - Message
+   - Optional start date
+   - Required expiration date
+
+Announcements are shown only from their start date (or immediately if it is blank) through their expiration date. The management endpoints require an existing signed-in teacher or administrator username.
+
+All data is stored in MongoDB and persists between server restarts.

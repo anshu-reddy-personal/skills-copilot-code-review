@@ -666,9 +666,240 @@ footer {
 }
 
 .announcement-banner {
-  background-color: #4caf50;
+  background-color: #237a57;
   color: white;
+  padding: 10px 18px;
+  font-weight: 600;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 5px rgba(18, 91, 62, 0.2);
+}
+
+.announcement-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+}
+
+.announcement-icon {
+  font-size: 1rem;
+}
+
+#announcement-list {
+  display: grid;
+  gap: 4px;
   text-align: center;
-  padding: 15px;
-  font-weight: bold;
+}
+
+.header-action {
+  padding: 3px 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  border-radius: 20px;
+}
+
+.header-action:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.modal-close-button {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.announcement-modal-content {
+  max-width: 760px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.announcement-modal-heading {
+  padding-right: 30px;
+  margin-bottom: 16px;
+}
+
+.announcement-modal-heading h3 {
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+.eyebrow {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.announcement-manager-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+}
+
+.announcement-form-panel {
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.announcement-form-panel h4,
+.announcement-list-heading h4 {
+  color: var(--primary);
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.form-group {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  font: inherit;
+  color: var(--text-primary);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid rgba(83, 75, 174, 0.25);
+  border-color: var(--primary-light);
+}
+
+.optional-label {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.announcement-date-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.announcement-form-actions,
+.managed-announcement-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.secondary-button {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.secondary-button:hover {
+  background-color: var(--border-light);
+}
+
+.danger-button {
+  background-color: var(--error);
+}
+
+.danger-button:hover {
+  background-color: #9b1f1f;
+}
+
+.announcement-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.announcement-list-heading h4 {
+  margin-bottom: 0;
+}
+
+.announcement-count {
+  background-color: var(--info-light);
+  color: var(--info);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 22px;
+  padding: 2px 7px;
+  text-align: center;
+}
+
+.announcement-management-list {
+  display: grid;
+  gap: 10px;
+}
+
+.managed-announcement {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--secondary);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.managed-announcement-message {
+  line-height: 1.4;
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+}
+
+.managed-announcement-dates {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  margin-bottom: 10px;
+}
+
+.managed-announcement-actions button {
+  font-size: 0.75rem;
+  padding: 4px 9px;
+}
+
+.empty-announcements {
+  color: var(--text-secondary);
+  border: 1px dashed var(--border);
+  padding: 14px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  #user-controls {
+    position: static;
+    margin-top: 10px;
+  }
+
+  #user-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .announcement-manager-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-form-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 18px;
+  }
 }
